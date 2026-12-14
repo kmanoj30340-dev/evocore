@@ -39,6 +39,7 @@ def db():
     conn = sqlite3.connect(DB_PATH)
     conn.execute("CREATE TABLE IF NOT EXISTS research (id INTEGER PRIMARY KEY AUTOINCREMENT, query TEXT, summary TEXT, sources TEXT, ts TEXT)")
     conn.execute("CREATE TABLE IF NOT EXISTS tg_meta (k TEXT PRIMARY KEY, v TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS taught (trigger TEXT PRIMARY KEY, reply TEXT)")
     conn.commit()
     return conn
 
@@ -160,6 +161,26 @@ def verify_self_code():
 def answer(conn, text):
     cfg = load_cfg()
     low = text.strip().lower()
+    if low.startswith("teach:") and "=" in text:
+        body = text.split(":", 1)[1]
+        trig, rep = [x.strip() for x in body.split("=", 1)]
+        if trig and rep:
+            conn.execute("INSERT OR REPLACE INTO taught (trigger, reply) VALUES (?, ?)", (trig.lower(), rep))
+            conn.commit()
+            return f"Seekh liya bhai! Ab '{trig}' bolne par main jawab dunga: {rep}"
+
+    if low in ("/taught", "taught"):
+        rows = conn.execute("SELECT trigger, reply FROM taught").fetchall()
+        if not rows:
+            return "Abhi tak kuch teach nahi kiya hai. Aise sikhao: teach: hello = Haan bhai bol"
+        return "Mere seekhe hue replies:
+" + "
+".join(f"- {k} -> {v}" for k, v in rows)
+
+    row = conn.execute("SELECT reply FROM taught WHERE trigger=?", (low,)).fetchone()
+    if row:
+        return row[0]
+
     if low in ("/status", "status"):
         cnt = conn.execute("SELECT COUNT(*) FROM research").fetchone()[0]
         return f"EvoCore Research Organism v0.2 (Zero-API)\nCycles: {cfg['age_cycles']} | Saved Topics: {cnt}\nConfig: max_pages={cfg['max_pages']}, sentences={cfg['summary_sentences']}\nSelf-Code AST Check: {'OK' if verify_self_code() else 'ERR'}"
