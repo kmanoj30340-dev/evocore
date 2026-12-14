@@ -119,6 +119,16 @@ def main():
     print("=== EvoCore v1.0 AUTONOMOUS DAEMON LIVE ===")
     print("Full Self-Evolution ON (Open Web + Skills + Core Self-Mod). Stop: Ctrl+C")
     print("Human-only blockers will be logged in: ~/evocore/NEEDS_HUMAN.log\n")
+    if '--cycles' in sys.argv:
+        idx = sys.argv.index('--cycles')
+        n = int(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else 2
+        for i in range(1, n + 1):
+            try:
+                run_cycle(i)
+            except Exception as e:
+                escalate_to_human(f'Cloud Cycle #{i} error: {e}', 'Check API key or logs.')
+            time.sleep(3)
+        return
     if '--once' in sys.argv:
         run_cycle(1)
         return

@@ -8,34 +8,44 @@ import evolver
 
 BRAIN_URL = os.environ.get("EVOCORE_BRAIN_URL", "http://127.0.0.1:8080/v1").rstrip("/")
 
-def call_chat(messages, temperature=0.4, max_tokens=512):
-    payload = json.dumps({
-        "model": os.environ.get("EVOCORE_MODEL", "local-evocore"),
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": max(max_tokens, 2000)
-    }).encode("utf-8")
+def get_model_chain():
+    primary = os.environ.get("EVOCORE_MODEL", "local-evocore")
+    if "groq.com" in BRAIN_URL:
+        chain = [primary, "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
+        return list(dict.fromkeys(chain))
+    return [primary]
+
+def call_chat(messages, temperature=0.4, max_tokens=2000):
     headers = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
     api_key = os.environ.get("EVOCORE_API_KEY", "").strip()
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    req = urllib.request.Request(f"{BRAIN_URL}/chat/completions", data=payload, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        return data["choices"][0]["message"]["content"].strip()
-    except Exception as e:
-        raise RuntimeError(f"Brain connection error ({BRAIN_URL}): {e}")
 
-def call_llm(prompt, temperature=0.2, max_tokens=512):
+    last_err = None
+    for model_id in get_model_chain():
+        payload = json.dumps({
+            "model": model_id,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max(max_tokens, 2000)
+        }).encode("utf-8")
+        req = urllib.request.Request(f"{BRAIN_URL}/chat/completions", data=payload, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 503):
+                print(f"[FALLBACK] {model_id} busy/limit ({e.code}), trying next model...")
+                continue
+            raise RuntimeError(f"Brain error ({model_id}): {e}")
+        except Exception as e:
+            raise RuntimeError(f"Brain connection error ({BRAIN_URL}): {e}")
+    raise RuntimeError(f"All models hit limit: {last_err}")
+
+def call_llm(prompt, temperature=0.2, max_tokens=2000):
     return call_chat([{"role": "user", "content": prompt}], temperature=temperature, max_tokens=max_tokens)
-
-def extract_json(text):
-    clean = re.sub(r"```(?:json)?", "", text).replace("```", "").strip()
-    match = re.search(r"\{.*\}", clean, re.S)
-    if not match:
-        raise ValueError("Valid JSON nahi mila")
-    return json.loads(match.group(0))
 
 def parse_code_blocks(text):
     clean = re.sub(r"```(?:python)?", "", text).replace("```", "").strip()
@@ -70,7 +80,7 @@ def autonomous_build(skill_name, goal, existing_code=None, max_tries=3):
         if last_error:
             prompt += f"\nFix this exact error from previous try:\n{last_error}\n"
 
-        raw = call_llm(prompt, temperature=0.15, max_tokens=600)
+        raw = call_llm(prompt, temperature=0.15, max_tokens=2000)
         try:
             code, test = parse_code_blocks(raw)
         except Exception as e:
@@ -104,7 +114,7 @@ def ask_brain(question):
         messages.append({"role": "assistant" if role == "evocore" else "user", "content": msg})
     messages.append({"role": "user", "content": question})
 
-    reply = call_chat(messages, temperature=0.6, max_tokens=300)
+    reply = call_chat(messages, temperature=0.6, max_tokens=1500)
     memory.save_chat("user", question)
     memory.save_chat("evocore", reply)
     return reply
