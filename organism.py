@@ -234,6 +234,10 @@ if __name__ == "__main__":
         cfg = load_cfg()
         topic = random.choice(cfg["topics"])
         s, srcs = research_query(conn, topic, cfg)
+        # Naya topic khud internet summary se seekh kar list me add karo
+        new_words = [w for w in re.findall(r"[A-Za-z]{6,}", s) if w.lower() not in [t.lower() for t in cfg["topics"]]]
+        if new_words:
+            cfg["topics"] = (cfg["topics"] + [random.choice(new_words).lower()])[-30:]
         self_tune(cfg, len(srcs))
-        print(f"[AUTO RESEARCH] {topic} -> {len(srcs)} sources saved.")
+        print(f"[AUTO RESEARCH] {topic} -> {len(srcs)} sources saved | Topics={len(cfg['topics'])}")
         tg_sync(conn)
