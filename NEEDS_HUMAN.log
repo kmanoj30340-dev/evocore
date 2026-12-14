@@ -1,0 +1,2 @@
+[2026-12-14T08:31:07] NEEDS HUMAN | Issue: Cycle #1 runtime error: Brain connection error (http://127.0.0.1:8080/v1): HTTP Error 503: Service Unavailable | Suggested Fix: Check Colab Cloud Brain URL / internet connection.
+[2026-12-14T08:36:13] NEEDS HUMAN | Issue: Skill 'transformer_text_summari' failed | Suggested Fix: Check sandbox error log.
