@@ -24,6 +24,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 daemon.py --cycles 2
+          python3 state_sync.py
       - name: Commit Self-Evolved Code & Memory
         run: |
           git config user.name "EvoCore Autonomous AI"

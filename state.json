@@ -1,0 +1,102 @@
+{
+  "updated_at": "2026-12-14T05:15:20.713858+00:00",
+  "total_cycles": 9,
+  "total_skills": 7,
+  "skills": [
+    "advanced_model_selection",
+    "fast_flatten",
+    "fast_unique_ordered",
+    "rag_transformer_summariz",
+    "text_analyzer",
+    "text_summarization_algor",
+    "transformer_text_summari"
+  ],
+  "recent_evolution": [
+    {
+      "id": 9,
+      "goal": "auto_optimizer: Build a fast pure-Python utility skill.",
+      "critique": "- **Mixed non‑iterable containers (e.g., strings, bytes, NumPy arrays)** – treating these as iterables will cause the flattening loop to iterate over every character or element, exploding runtime and producing unexpected output; explicitly filter or special‑case such types before pushing them onto the stack.  \n- **Deeply nested structures with many small sub‑iterables** – each push/pop on the manual stack incurs Python overhead; using a simple list for the stack can become a bottleneck when depth D is large (e.g., thousands of nested lists). Consider pre‑allocating a deque or using `collections.deque` for O(1) amortized operations to keep the O(N) guarantee in practice.",
+      "outcome": "[EVOLVED] Skill 'fast_flatten' v1 deployed! Test output: ALL TESTS PASSED",
+      "created_at": "2026-12-14T04:24:23.336359"
+    },
+    {
+      "id": 8,
+      "goal": "transformer_text_summarization: Implement a v3 version of the transformer_text_summarization skill using a retrieval‑augmented generation architecture (e.g., RAG with a lightweight encoder) to handle longer documents efficiently while improving summary coherence and factuality. Integrate quantization and CUDA‑accelerated inference for faster processing.",
+      "critique": "- **Very long or highly repetitive inputs** – When the input exceeds the model’s context window by a large margin, dynamic chunking can generate many overlapping segments, causing a combinatorial explosion in retrieval and stitching steps; enforce a sensible maximum number of chunks (e.g., ≤ 50) or pre‑truncate low‑information sections to keep runtime linear.  \n\n- **Mixed‑precision mismatches on GPU** – Loading the encoder with 4‑bit quantization while the decoder runs in full‑precision (or vice‑versa) forces frequent device‑to‑host transfers and disables `torch.compile` optimizations; ensure both encoder and decoder share the same quantization level and use `torch.cuda.amp.autocast` consistently to avoid costly synchronization stalls.",
+      "outcome": "[EVOLVED] Skill 'rag_transformer_summariz' v1 deployed! Test output: ALL TESTS PASSED",
+      "created_at": "2026-12-14T04:24:16.738290"
+    },
+    {
+      "id": 7,
+      "goal": "auto_optimizer: Build a fast pure-Python utility skill.",
+      "critique": "- **Non‑hashable items with a custom `key`** – If the iterable contains unhashable elements (e.g., dicts, lists) and you forget to supply a `key` that returns a hashable representation, the internal dict lookup will raise a `TypeError`, breaking the O(n) guarantee. Always ensure the `key` (or the items themselves) produce hashable values.  \n\n- **Repeatedly recomputing an expensive `key`** – Using a costly `key` function (e.g., heavy hashing, I/O, or deep copying) inside the loop forces the algorithm to run that work for every element, turning the nominal O(n) pass into a hidden O(n · cost) bottleneck. Cache the key result locally (`k = key(item)`) before the dict check to avoid redundant work.",
+      "outcome": "[EVOLVED] Skill 'fast_unique_ordered' v1 deployed! Test output: ALL TESTS PASSED",
+      "created_at": "2026-12-14T03:25:16.527661"
+    },
+    {
+      "id": 6,
+      "goal": "model_selection(v3): Implement a more advanced model selection algorithm that considers not only the accuracy of predictions but also other factors such as computational complexity and training time. This will improve the efficiency and effectiveness of the text summarization system.",
+      "critique": "- Overfitting: Ensure the selected model is not overfitted to the data by tuning hyperparameters or using techniques like cross-validation.\n- Computational Complexity: Optimize the algorithm for faster execution, especially when dealing with large datasets and complex models. This might involve parallel processing or efficient data structures.",
+      "outcome": "[EVOLVED] Skill 'advanced_model_selection' v1 deployed! Test output: ALL TESTS PASSED",
+      "created_at": "2026-12-14T08:39:55.364138"
+    },
+    {
+      "id": 5,
+      "goal": "text_summary(v4): Implement a state-of-the-art text summarization algorithm that uses advanced natural language processing techniques and machine learning algorithms to generate highly concise and informative summaries of long documents. This will involve researching recent advancements in the field, training on large datasets, and fine-tuning models with specific use cases.",
+      "critique": "- Overfitting: Ensure that the model is trained on a sufficiently large dataset to avoid overfitting and generate accurate summaries.\n- Lack of context: The algorithm should be able to handle documents without explicit context, which can lead to inaccurate summaries.",
+      "outcome": "[EVOLVED] Skill 'text_summarization_algor' v1 deployed! Test output: ALL TESTS PASSED",
+      "created_at": "2026-12-14T08:37:48.040659"
+    },
+    {
+      "id": 4,
+      "goal": "transformer_text_summarization: Implement a more advanced text summarization algorithm using transformer models. This will involve optimizing the model architecture, training techniques, and incorporating additional features to improve the quality of summaries.",
+      "critique": "- **Overfitting**: Ensure that your model is not overfitted by carefully tuning hyperparameters such as learning rate, batch size, and number of epochs.\n- **Data Augmentation**: Implement data augmentation techniques like random rotations, translations, or flipping to increase the diversity of your training dataset.",
+      "outcome": "[FAILED] 'transformer_text_summari' evolve nahi ho paaya after 3 attempts.",
+      "created_at": "2026-12-14T08:36:13.456504"
+    },
+    {
+      "id": 3,
+      "goal": "text_summary(v3): Implement a state-of-the-art text summarization algorithm using transformer models and attention mechanisms. This new skill will significantly enhance the performance of our text summarizer.",
+      "critique": "- **Data Imbalance**: Ensure that your training data is balanced to avoid bias and ensure accurate results.\n- **Hyperparameter Tuning**: Optimize hyperparameters such as learning rate, batch size, and number of layers for the transformer model.",
+      "outcome": "[EVOLVED] Skill 'transformer_text_summari' v1 deployed! Test output: ALL TESTS PASSED",
+      "created_at": "2026-12-14T08:34:27.612419"
+    },
+    {
+      "id": 2,
+      "goal": "Implementing a more advanced text summarization algorithm.",
+      "critique": "- Ensure the text is properly preprocessed to remove stop words, punctuation, and other irrelevant elements.\n- Optimize the text clustering and topic modeling algorithms for efficiency, especially when dealing with large datasets.\n- Implement a mechanism to handle outliers or anomalies in the text data, as they can significantly impact the summarization results.",
+      "outcome": "[FAILED] 'advanced_text_summarizat' evolve nahi ho paaya after 3 attempts.",
+      "created_at": "2026-12-14T07:35:07.625451"
+    },
+    {
+      "id": 1,
+      "goal": "Build a fast data compression tool using run-length encoding",
+      "critique": "- Avoid using recursion for large lists, as it can lead to a stack overflow.\n- Ensure that the list is sorted before applying run-length encoding to avoid unnecessary comparisons.",
+      "outcome": "[FAILED] 'compress_data_with_run_l' evolve nahi ho paaya after 3 attempts.",
+      "created_at": "2026-12-14T07:25:22.497099"
+    }
+  ],
+  "recent_knowledge": [
+    {
+      "id": 3,
+      "topic": "genetic programming",
+      "source_url": "https://en.wikipedia.org/wiki/Generic_programming",
+      "content": "Generic programming - Wikipedia Jump to content Main menu Main menu move to sidebar hide Navigation Main page Contents Current events Random article About Wikipedia Contact us Contribute Help Learn to edit Community portal Recent changes Upload file Special pages Search Search Appearance Donate Create account Log in Personal tools Donate Create account Log in Contents move to sidebar hide (Top) 1 Stepanov–Musser and other generic programming paradigms 2 Programming language support for genericity Toggle Programming language support for genericity subsection 2.1 In object-oriented languages 2.1.1 Ada 2.1.1.1 Example 2.1.1.2 Advantages and limits 2.1.2 C++ 2.1.2.1 Technical overview 2.1.2.2 Template specialization 2.1.2.3 Advantages and disadvantages 2.1.3 D 2.1.3.1 Code generation 2.1.4 Eiffel 2.1.4.1 Basic, unconstrained genericity 2.1.4.2 Constrained genericity 2.1.5 Java 2.1.6 .NET 2.1.7 Pascal 2.1.7.1 Delphi 2.1.7.2 Free Pascal 2.2 Functional languages 2.2.1 Genericity in Haskell 2.2.1.1 PolyP 2.2.1.2 Generic Haskell 2.2.2 Clean 2.3 Other languages 3 See also 4 References 5 Sources 6 Further reading 7 External links Toggle the table of contents Generic programming 31 languages العربية Беларуская Български Català Čeština Deutsch Español Eesti فارسی Suomi Français עברית Hrvatski Magyar Հայերեն Italiano 日本語 한국어 Nederlands Norsk bokmål Polski Português Русский Srpskohrvatski / српскохрватски Slovenščina Српски / srpski Svenska Українська Tiếng Việt 粵語 中文 Edit links Article Talk English Read Edit View history Save Tools Tools move to sidebar hide Actions Read Edit View history Save General What links here Related changes Upload file Permanent link Page information Cite this page Get shortened URL Switch to legacy parser Print/export Download as PDF Printable version In other projects Wikidata item Appearance move to sidebar hide From Wikipedia, the free encyclopedia Style of computer programming Not to be confused with Genetic programming or Pseudocode . Generic programming is a style of computer programming in which algorithms are written in terms of data types to-be-specified-later that are then instantiated when needed for specific types provided as parameters . This approach, pioneered in the programming language ML in 1973, [ 1 ] [ 2 ] permits writing common functions or data types that differ only in the set of types on which they operate when used, thus reducing duplicate code . Generic programming was introduced to the mainstream with Ada in 1977. Wi",
+      "created_at": "2026-12-14T07:19:21.725548"
+    },
+    {
+      "id": 2,
+      "topic": "genetic programming",
+      "source_url": "https://en.wikipedia.org/wiki/Genetic_programming",
+      "content": "Genetic programming - Wikipedia Jump to content Main menu Main menu move to sidebar hide Navigation Main page Contents Current events Random article About Wikipedia Contact us Contribute Help Learn to edit Community portal Recent changes Upload file Special pages Search Search Appearance Donate Create account Log in Personal tools Donate Create account Log in Contents move to sidebar hide (Top) 1 History Toggle History subsection 1.1 Foundational work in GP 2 Methods Toggle Methods subsection 2.1 Program representation 2.2 Initialisation 2.3 Selection 2.4 Crossover 2.5 Replication 2.6 Mutation 3 Applications 4 Meta-genetic programming 5 See also 6 References 7 External links Toggle the table of contents Genetic programming 20 languages العربية Català Čeština Español فارسی Suomi Français Հայերեն Italiano 日本語 한국어 Polski Português Русский Slovenščina Svenska Türkçe Українська Tiếng Việt 中文 Edit links Article Talk English Read Edit View history Save Tools Tools move to sidebar hide Actions Read Edit View history Save General What links here Related changes Upload file Permanent link Page information Cite this page Get shortened URL Switch to legacy parser Print/export Download as PDF Printable version In other projects Wikidata item Appearance move to sidebar hide From Wikipedia, the free encyclopedia Evolving computer programs with techniques analogous to natural genetic processes Not to be confused with Generic programming , Genetic engineering , or DNA computing . Part of a series on the Evolutionary algorithm Chromosome Fitness function Genetic operator Crossover Mutation Selection Population model Genetic algorithm (GA) Chromosome Clonal selection algorithm Fly algorithm Genetic fuzzy systems Genetic memory Schema Promoter based GA Genetic programming (GP) Cartesian GP Linear GP Gene expression programming Grammatical evolution Multi expression programming Differential evolution Evolution strategy Evolutionary programming Related topics Cellular EA Cultural algorithm Effective fitness Evolutionary computation Gaussian adaptation Grammar induction Evolutionary multimodal optimization Memetic algorithm Neuroevolution v t e Genetic programming ( GP ) is an evolutionary algorithm , an artificial intelligence technique mimicking natural evolution, which operates on a population of programs. It applies the genetic operators selection according to a predefined fitness measure , mutation and crossover . The crossover operation involves swapping specified parts of",
+      "created_at": "2026-12-14T07:19:19.790961"
+    },
+    {
+      "id": 1,
+      "topic": "ai",
+      "source_url": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+      "content": "Artificial intelligence - Wikipedia Jump to content Main menu Main menu move to sidebar hide Navigation Main page Contents Current events Random article About Wikipedia Contact us Contribute Help Learn to edit Community portal Recent changes Upload file Special pages Search Search Appearance Donate Create account Log in Personal tools Donate Create account Log in Contents move to sidebar hide (Top) 1 Goals Toggle Goals subsection 1.1 Reasoning and problem-solving 1.2 Knowledge representation 1.3 Planning and decision-making 1.4 Learning 1.5 Natural language processing 1.6 Perception 1.7 Social intelligence 1.8 General intelligence 2 Techniques Toggle Techniques subsection 2.1 Search and optimisation 2.1.1 State space search 2.1.2 Local search 2.2 Logic 2.3 Probabilistic methods for uncertain reasoning 2.4 Classifiers and statistical learning methods 2.5 Artificial neural networks 2.5.1 Deep learning 2.5.2 GPTs and LLMs 2.6 Hardware and software 3 Applications Toggle Applications subsection 3.1 AI-assisted software development 3.2 Chatbots 3.3 Health and medicine 3.4 Gaming 3.5 Mathematics 3.6 Finance 3.7 Military 3.8 Generative AI 3.9 Agents 3.10 Web search 3.11 Sexuality 3.12 Other industry-specific tasks 4 Ethics Toggle Ethics subsection 4.1 Risks and harm 4.1.1 Privacy and copyright 4.1.2 Dominance by tech giants 4.1.3 Power needs and environmental impacts 4.1.4 Misinformation 4.1.5 Algorithmic bias and fairness 4.1.6 Lack of transparency 4.1.7 Bad actors 4.1.7.1 Authoritarian governance 4.1.8 Technological unemployment 4.1.9 Substitution for human–human interaction 4.1.10 Weaponised AI 4.1.11 Existential risk 4.2 Ethical machines and alignment 4.3 Open source 4.4 Ethical frameworks 5 Regulation Toggle Regulation subsection 5.1 Attitudes towards AI 6 History 7 Philosophy Toggle Philosophy subsection 7.1 Defining artificial intelligence 7.1.1 AI system definitions 7.2 Evaluating approaches to AI 7.2.1 Symbolic AI and its limits 7.2.2 Neat vs. scruffy 7.2.3 Soft vs. hard computing 7.2.4 Narrow vs. general AI 7.3 Machine consciousness, sentience, and mind 7.3.1 Consciousness 7.3.2 Computationalism and functionalism 7.3.3 AI welfare and rights 8 Future Toggle Future subsection 8.1 Superintelligence and the singularity 8.2 Transhumanism 9 In fiction 10 See also 11 Explanatory notes 12 Notes 13 References Toggle References subsection 13.1 Textbooks 13.2 History of AI 13.3 Other sources 14 External links Toggle the table of contents Artificial intelligence 186",
+      "created_at": "2026-12-13T21:50:23.954577"
+    }
+  ]
+}
