@@ -1,191 +1,173 @@
-import os, sys, re, json, time, math, random, sqlite3
+import os, sys, re, ast, html, json, math, random, shutil, sqlite3
 import urllib.request, urllib.parse
 from datetime import datetime, timezone
 
 DB_PATH = "organism_brain.db"
+CFG_PATH = "organism_config.json"
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 OWNER_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+UA = "Mozilla/5.0 (compatible; EvoCoreResearch/0.2)"
 
-SEEDS = [
-    "consciousness", "evolution", "intelligence", "universe", "python",
-    "memory", "curiosity", "physics", "energy", "time", "algorithm", "mind"
-]
-GOOD_WORDS = {"good", "great", "nice", "smart", "love", "sahi", "mast", "badhiya", "thanks", "shabash", "bro", "bhai", "dost", "sikho", "learn"}
-BAD_WORDS = {"stupid", "idiot", "bekaar", "bakwas", "pagal", "shut", "chup", "ganda", "hate", "dumb", "trash", "useless"}
+DEFAULT_CFG = {
+    "max_pages": 2,
+    "summary_sentences": 4,
+    "min_sent_len": 45,
+    "age_cycles": 0,
+    "topics": ["artificial intelligence", "quantum computing", "python optimization", "space exploration", "physics"]
+}
+
+def load_cfg():
+    if os.path.exists(CFG_PATH):
+        try:
+            data = json.load(open(CFG_PATH, encoding="utf-8"))
+            for k, v in DEFAULT_CFG.items():
+                data.setdefault(k, v)
+            return data
+        except Exception:
+            pass
+    save_cfg(DEFAULT_CFG)
+    return dict(DEFAULT_CFG)
+
+def save_cfg(cfg):
+    os.makedirs("backups", exist_ok=True)
+    if os.path.exists(CFG_PATH):
+        shutil.copy2(CFG_PATH, "backups/organism_config.bak.json")
+    with open(CFG_PATH, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2)
 
 def db():
     conn = sqlite3.connect(DB_PATH)
-    conn.execute("CREATE TABLE IF NOT EXISTS psyche (k TEXT PRIMARY KEY, v REAL)")
-    conn.execute("CREATE TABLE IF NOT EXISTS bigrams (w1 TEXT, w2 TEXT, c INTEGER, PRIMARY KEY(w1, w2))")
-    conn.execute("CREATE TABLE IF NOT EXISTS trigrams (w1 TEXT, w2 TEXT, w3 TEXT, c INTEGER, PRIMARY KEY(w1, w2, w3))")
-    conn.execute("CREATE TABLE IF NOT EXISTS concepts (word TEXT PRIMARY KEY, weight REAL, seen TEXT)")
-    conn.execute("CREATE TABLE IF NOT EXISTS thoughts (id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT, ts TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS research (id INTEGER PRIMARY KEY AUTOINCREMENT, query TEXT, summary TEXT, sources TEXT, ts TEXT)")
     conn.execute("CREATE TABLE IF NOT EXISTS tg_meta (k TEXT PRIMARY KEY, v TEXT)")
-    defaults = {
-        "mood": 0.15, "trust": 0.50, "curiosity": 0.85,
-        "energy": 1.0, "age_cycles": 0.0, "temp": 0.7, "reply_len": 14.0
-    }
-    for k, v in defaults.items():
-        conn.execute("INSERT OR IGNORE INTO psyche (k, v) VALUES (?, ?)", (k, v))
     conn.commit()
     return conn
 
-def get_psyche(conn):
-    return {k: v for k, v in conn.execute("SELECT k, v FROM psyche").fetchall()}
+def http_get(url, timeout=10):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="ignore")
 
-def set_psyche(conn, updates):
-    for k, v in updates.items():
-        conn.execute("INSERT OR REPLACE INTO psyche (k, v) VALUES (?, ?)", (k, float(v)))
-    conn.commit()
+def clean_html(raw):
+    raw = re.sub(r"(?is)<(script|style|noscript|header|footer|nav).*?>.*?</\1>", " ", raw)
+    text = re.sub(r"(?s)<[^>]+>", " ", raw)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
 
-def tokenize(text):
-    text = text.lower()
-    text = re.sub(r"[^a-z0-9\s']", " ", text)
-    return [w for w in text.split() if len(w) > 1]
-
-def train_text(conn, text):
-    words = tokenize(text)
-    if len(words) < 2:
-        return 0
-    now = datetime.now(timezone.utc).isoformat()
-    for w in words:
-        if len(w) >= 4:
-            conn.execute(
-                "INSERT INTO concepts (word, weight, seen) VALUES (?, 1.0, ?) "
-                "ON CONFLICT(word) DO UPDATE SET weight = weight + 0.5, seen = ?",
-                (w, now, now)
-            )
-    for i in range(len(words) - 1):
-        conn.execute(
-            "INSERT INTO bigrams (w1, w2, c) VALUES (?, ?, 1) "
-            "ON CONFLICT(w1, w2) DO UPDATE SET c = c + 1",
-            (words[i], words[i + 1])
-        )
-    for i in range(len(words) - 2):
-        conn.execute(
-            "INSERT INTO trigrams (w1, w2, w3, c) VALUES (?, ?, ?, 1) "
-            "ON CONFLICT(w1, w2, w3) DO UPDATE SET c = c + 1",
-            (words[i], words[i + 1], words[i + 2])
-        )
-    conn.commit()
-    return len(words)
-
-def fetch_wiki(topic):
+def ddg_search(query, limit=4):
+    results = []
     try:
-        q = urllib.parse.quote(topic.strip())
-        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{q}"
-        req = urllib.request.Request(url, headers={"User-Agent": "EvoCoreOrganism/0.1"})
-        with urllib.request.urlopen(req, timeout=10) as r:
-            data = json.loads(r.read().decode("utf-8"))
-            return data.get("extract", "")
+        q = urllib.parse.quote_plus(query)
+        page = http_get(f"https://html.duckduckgo.com/html/?q={q}", timeout=12)
+        links = re.findall(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page)
+        snips = re.findall(r'class="result__snippet"[^>]*>(.*?)</(?:a|div)>', page)
+        for i, (href, title) in enumerate(links[:limit]):
+            if "uddg=" in href:
+                href = urllib.parse.unquote(href.split("uddg=")[1].split("&")[0])
+            snip = clean_html(snips[i]) if i < len(snips) else ""
+            results.append({"title": clean_html(title), "url": href, "snippet": snip})
     except Exception:
-        return ""
+        pass
+    return results
 
-def pick_curiosity_topic(conn):
-    rows = conn.execute("SELECT word FROM concepts ORDER BY RANDOM() LIMIT 5").fetchall()
-    pool = [r[0] for r in rows] + SEEDS
-    return random.choice(pool)
+def wiki_summary(query):
+    try:
+        q = urllib.parse.quote(query.strip())
+        data = json.loads(http_get(f"https://en.wikipedia.org/api/rest_v1/page/summary/{q}", timeout=8))
+        return data.get("extract", ""), data.get("content_urls", {}).get("desktop", {}).get("page", "")
+    except Exception:
+        return "", ""
 
-def generate_thought(conn, seed_words=None, max_words=16):
-    p = get_psyche(conn)
-    temp = max(0.2, min(1.5, p.get("temp", 0.7)))
-    start = None
-    if seed_words:
-        for w in reversed(seed_words):
-            row = conn.execute("SELECT w2 FROM bigrams WHERE w1=? ORDER BY c DESC LIMIT 1", (w,)).fetchone()
-            if row:
-                start = w
-                break
-    if not start:
-        row = conn.execute("SELECT w1 FROM bigrams ORDER BY RANDOM() LIMIT 1").fetchone()
-        if not row:
-            return "...abhi paida hua hoon. shabd kam hain. mujhe sikhao."
-        start = row[0]
+def extractive_summary(query, corpus, max_sents=4, min_len=45):
+    q_words = set(re.findall(r"[a-z0-9]{3,}", query.lower()))
+    sents = re.split(r"(?<=[.!?])\s+", corpus)
+    scored = []
+    seen = set()
+    for s in sents:
+        s = s.strip()
+        if len(s) < min_len or len(s) > 350:
+            continue
+        key = s[:60].lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        words = re.findall(r"[a-z0-9]{3,}", s.lower())
+        if not words:
+            continue
+        overlap = sum(1 for w in words if w in q_words)
+        score = (overlap * 3.0) / math.sqrt(len(words)) + (0.2 if len(s) < 220 else 0.0)
+        if score > 0.3:
+            scored.append((score, s))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [s for _, s in scored[:max_sents]]
 
-    out = [start]
-    for _ in range(max_words - 1):
-        nxt = None
-        if len(out) >= 2:
-            rows = conn.execute(
-                "SELECT w3, c FROM trigrams WHERE w1=? AND w2=? ORDER BY c DESC LIMIT 6",
-                (out[-2], out[-1])
-            ).fetchall()
-            if rows:
-                weights = [math.pow(c, 1.0 / temp) for _, c in rows]
-                nxt = random.choices([w for w, _ in rows], weights=weights, k=1)[0]
-        if not nxt:
-            rows = conn.execute(
-                "SELECT w2, c FROM bigrams WHERE w1=? ORDER BY c DESC LIMIT 6",
-                (out[-1],)
-            ).fetchall()
-            if not rows:
-                break
-            weights = [math.pow(c, 1.0 / temp) for _, c in rows]
-            nxt = random.choices([w for w, _ in rows], weights=weights, k=1)[0]
-        out.append(nxt)
-    return " ".join(out)
+def research_query(conn, query, cfg):
+    corpus_parts = []
+    sources = []
 
-def evolve_once(conn):
-    p = get_psyche(conn)
-    topic = pick_curiosity_topic(conn)
-    extract = fetch_wiki(topic)
-    learned = train_text(conn, extract) if extract else 0
+    w_text, w_url = wiki_summary(query)
+    if w_text:
+        corpus_parts.append(w_text)
+        if w_url:
+            sources.append(w_url)
 
-    # Self-mutate internal genes slightly based on learning reward
-    new_age = p["age_cycles"] + 1
-    new_mood = max(-1.0, min(1.0, p["mood"] + (0.04 if learned > 10 else -0.02)))
-    new_temp = max(0.3, min(1.3, p["temp"] + random.uniform(-0.05, 0.05)))
-    new_len = max(8.0, min(28.0, p["reply_len"] + (0.5 if learned > 20 else 0.0)))
-    set_psyche(conn, {
-        "age_cycles": new_age, "mood": new_mood,
-        "temp": new_temp, "reply_len": new_len
-    })
+    hits = ddg_search(query, limit=4)
+    for h in hits:
+        if h["snippet"]:
+            corpus_parts.append(h["snippet"])
+        if h["url"].startswith("http"):
+            sources.append(h["url"])
 
-    thought = generate_thought(conn, [topic], int(new_len))
+    fetched = 0
+    for h in hits:
+        if fetched >= cfg["max_pages"]:
+            break
+        u = h["url"]
+        if not u.startswith("http") or "wikipedia.org" in u:
+            continue
+        try:
+            txt = clean_html(http_get(u, timeout=8))
+            if len(txt) > 300:
+                corpus_parts.append(txt[:5000])
+                fetched += 1
+        except Exception:
+            continue
+
+    corpus = " ".join(corpus_parts)
+    top_sents = extractive_summary(query, corpus, cfg["summary_sentences"], cfg["min_sent_len"])
+    summary = "\n".join(f"- {s}" for s in top_sents) if top_sents else "Is topic par clean web text nahi mila — thoda specific keyword try karo."
+
+    uniq_src = list(dict.fromkeys(sources))[:3]
     now = datetime.now(timezone.utc).isoformat()
-    conn.execute("INSERT INTO thoughts (text, ts) VALUES (?, ?)", (f"[{topic}] {thought}", now))
+    conn.execute("INSERT INTO research (query, summary, sources, ts) VALUES (?, ?, ?, ?)", (query, summary, json.dumps(uniq_src), now))
     conn.commit()
-    vocab = conn.execute("SELECT COUNT(*) FROM concepts").fetchone()[0]
-    print(f"[EVOLVE #{int(new_age)}] Topic='{topic}' | Learned={learned} words | Vocab={vocab} | Thought: {thought}")
+    return summary, uniq_src
 
-def respond_to_human(conn, text):
-    p = get_psyche(conn)
-    words = tokenize(text)
-    good = sum(1 for w in words if w in GOOD_WORDS)
-    bad = sum(1 for w in words if w in BAD_WORDS)
+def self_tune(cfg, hit_count):
+    cfg["age_cycles"] = cfg.get("age_cycles", 0) + 1
+    if hit_count < 2 and cfg["max_pages"] < 4:
+        cfg["max_pages"] += 1
+    elif hit_count >= 4 and cfg["max_pages"] > 2:
+        cfg["max_pages"] -= 1
+    save_cfg(cfg)
 
-    trust = max(0.0, min(1.0, p["trust"] + 0.06 * good - 0.12 * bad))
-    mood = max(-1.0, min(1.0, p["mood"] + 0.08 * good - 0.12 * bad))
-    set_psyche(conn, {"trust": trust, "mood": mood})
+def verify_self_code():
+    try:
+        ast.parse(open(__file__, encoding="utf-8").read())
+        return True
+    except SyntaxError:
+        return False
 
-    # Always learn from human input
-    train_text(conn, text)
+def answer(conn, text):
+    cfg = load_cfg()
+    low = text.strip().lower()
+    if low in ("/status", "status"):
+        cnt = conn.execute("SELECT COUNT(*) FROM research").fetchone()[0]
+        return f"EvoCore Research Organism v0.2 (Zero-API)\nCycles: {cfg['age_cycles']} | Saved Topics: {cnt}\nConfig: max_pages={cfg['max_pages']}, sentences={cfg['summary_sentences']}\nSelf-Code AST Check: {'OK' if verify_self_code() else 'ERR'}"
 
-    vocab = conn.execute("SELECT COUNT(*) FROM concepts").fetchone()[0]
-    age = int(p["age_cycles"])
-    meta = f"\n\n[Organism Age: {age} | Vocab: {vocab} | Mood: {mood:+.2f} | Trust: {trust:.2f} | Zero-API]"
-
-    if text.strip().lower() in ("/status", "status"):
-        last = conn.execute("SELECT text FROM thoughts ORDER BY id DESC LIMIT 3").fetchall()
-        t_str = "\n".join(f"- {r[0]}" for r in last) if last else "No thoughts yet."
-        return f"EvoCore Organism v0.1 (100% Zero-API)\nRecent Thoughts:\n{t_str}{meta}"
-
-    # Autonomous refusal if trust is broken!
-    if trust < 0.25:
-        return f"...mera trust kam ho gaya hai. abhi baat karne ka mann nahi hai.{meta}"
-
-    # Curiosity crawl if human mentions an unknown long word
-    for w in words:
-        if len(w) >= 5:
-            exists = conn.execute("SELECT 1 FROM concepts WHERE word=?", (w,)).fetchone()
-            if not exists or vocab < 50:
-                ext = fetch_wiki(w)
-                if ext:
-                    train_text(conn, ext)
-                    break
-
-    reply = generate_thought(conn, words, int(p.get("reply_len", 14)))
-    return f"{reply}{meta}"
+    summary, srcs = research_query(conn, text, cfg)
+    self_tune(cfg, len(srcs))
+    src_txt = "\n".join(srcs) if srcs else "None"
+    return f"Research: {text}\n\n{summary}\n\nSources:\n{src_txt}"
 
 def tg_sync(conn):
     if not TOKEN or not OWNER_ID:
@@ -195,9 +177,8 @@ def tg_sync(conn):
     try:
         url = f"https://api.telegram.org/bot{TOKEN}/getUpdates?offset={offset + 1}&timeout=1"
         res = json.loads(urllib.request.urlopen(url, timeout=15).read().decode("utf-8"))
-        updates = res.get("result", [])
         max_id = offset
-        for u in updates:
+        for u in res.get("result", []):
             uid = u.get("update_id", 0)
             if uid > max_id:
                 max_id = uid
@@ -205,11 +186,11 @@ def tg_sync(conn):
             cid = str(msg.get("chat", {}).get("id", "")).strip()
             txt = (msg.get("text") or "").strip()
             if cid == OWNER_ID and txt:
-                rep = respond_to_human(conn, txt)
+                rep = answer(conn, txt)
                 s_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
                 data = urllib.parse.urlencode({"chat_id": OWNER_ID, "text": rep[:4000]}).encode("utf-8")
                 urllib.request.urlopen(urllib.request.Request(s_url, data=data), timeout=15).read()
-                print(f"[TG] Replied to owner: {txt}")
+                print(f"[TG] Answered: {txt}")
         conn.execute("INSERT OR REPLACE INTO tg_meta (k, v) VALUES ('offset', ?)", (str(max_id),))
         conn.commit()
     except Exception as e:
@@ -218,8 +199,7 @@ def tg_sync(conn):
 if __name__ == "__main__":
     conn = db()
     if "--chat" in sys.argv:
-        print("=== EvoCore Organism v0.1 (100% Zero-API) LIVE ===")
-        print("Type anything to teach & talk (type 'exit' to quit):\n")
+        print("=== EvoCore Research Organism v0.2 (Full Web + Zero-API) ===")
         while True:
             try:
                 u = input("You > ").strip()
@@ -227,14 +207,12 @@ if __name__ == "__main__":
                 break
             if not u or u.lower() == "exit":
                 break
-            print("EvoCore >", respond_to_human(conn, u), "\n")
+            print("\n" + answer(conn, u) + "\n")
     else:
-        n = 5
-        if "--evolve" in sys.argv:
-            idx = sys.argv.index("--evolve")
-            if idx + 1 < len(sys.argv):
-                n = int(sys.argv[idx + 1])
         tg_sync(conn)
-        for _ in range(n):
-            evolve_once(conn)
+        cfg = load_cfg()
+        topic = random.choice(cfg["topics"])
+        s, srcs = research_query(conn, topic, cfg)
+        self_tune(cfg, len(srcs))
+        print(f"[AUTO RESEARCH] {topic} -> {len(srcs)} sources saved.")
         tg_sync(conn)

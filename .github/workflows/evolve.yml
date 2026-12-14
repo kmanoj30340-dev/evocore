@@ -25,5 +25,5 @@ jobs:
         run: |
           git config user.name "EvoCore Organism"
           git config user.email "organism@evocore.local"
-          git add organism_brain.db
+          git add organism_brain.db organism_config.json
           git diff --cached --quiet || (git commit -m "EvoCore Organism autonomous learning" && git push)
