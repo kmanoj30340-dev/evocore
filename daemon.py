@@ -1,3 +1,4 @@
+import tg_bridge
 import sys
 import os
 import re
@@ -33,6 +34,7 @@ def escalate_to_human(issue, fix_needed):
     with open("NEEDS_HUMAN.log", "a") as f:
         f.write(line)
     print(f"\n[!] {line.strip()}\n")
+    tg_bridge.send_alert(issue, fix_needed)
 
 def audit_and_decide(cycle):
     skills = [f"{s[0]}(v{s[1]})" for s in memory.list_skills()]
@@ -119,6 +121,7 @@ def main():
     print("=== EvoCore v1.0 AUTONOMOUS DAEMON LIVE ===")
     print("Full Self-Evolution ON (Open Web + Skills + Core Self-Mod). Stop: Ctrl+C")
     print("Human-only blockers will be logged in: ~/evocore/NEEDS_HUMAN.log\n")
+    tg_bridge.check_and_reply()
     if '--cycles' in sys.argv:
         idx = sys.argv.index('--cycles')
         n = int(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else 2
