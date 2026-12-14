@@ -1,4 +1,4 @@
-name: EvoCore 24/7 Self-Evolution
+name: EvoCore Zero-API Organism 24/7
 
 on:
   schedule:
@@ -16,18 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run Turbo Autonomous Evolution + Telegram Sync
+      - name: Run Zero-API Organism Evolution + Telegram Sync
         env:
-          EVOCORE_BRAIN_URL: "https://api.groq.com/openai/v1"
-          EVOCORE_MODEL: "openai/gpt-oss-120b"
-          EVOCORE_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 daemon.py --cycles 2
-          python3 state_sync.py
-      - name: Commit Self-Evolved Code & Memory
+        run: python3 organism.py --evolve 5
+      - name: Commit Organism Brain
         run: |
-          git config user.name "EvoCore Autonomous AI"
-          git config user.email "evocore@autonomous.local"
-          git add -A
-          git diff --cached --quiet || (git commit -m "EvoCore turbo self-evolution" && git push)
+          git config user.name "EvoCore Organism"
+          git config user.email "organism@evocore.local"
+          git add organism_brain.db
+          git diff --cached --quiet || (git commit -m "EvoCore Organism autonomous learning" && git push)
