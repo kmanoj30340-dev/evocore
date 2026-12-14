@@ -6,7 +6,7 @@ DB_PATH = "organism_brain.db"
 CFG_PATH = "organism_config.json"
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 OWNER_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-UA = "Mozilla/5.0 (compatible; EvoCoreResearch/0.4)"
+UA = "Mozilla/5.0 (compatible; EvoCoreResearch/0.5)"
 
 DEFAULT_CFG = {
     "max_pages": 2,
@@ -42,6 +42,18 @@ def db():
     conn.execute("CREATE TABLE IF NOT EXISTS taught (trigger TEXT PRIMARY KEY, reply TEXT)")
     conn.commit()
     return conn
+
+def tg_send(text):
+    if not TOKEN or not OWNER_ID:
+        return False
+    try:
+        s_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+        data = urllib.parse.urlencode({"chat_id": OWNER_ID, "text": text[:4000]}).encode("utf-8")
+        urllib.request.urlopen(urllib.request.Request(s_url, data=data), timeout=15).read()
+        return True
+    except Exception as e:
+        print(f"[TG SEND ERROR] {e}")
+        return False
 
 def http_get(url, timeout=10):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -234,7 +246,7 @@ def answer(conn, text):
     if low in ("/status", "status"):
         cnt = conn.execute("SELECT COUNT(*) FROM research").fetchone()[0]
         t_cnt = conn.execute("SELECT COUNT(*) FROM taught").fetchone()[0]
-        return f"EvoCore Organism v0.4 (Zero-API)\nCycles: {cfg['age_cycles']} | Researched: {cnt} | Taught: {t_cnt}\nSelf-Code AST: {'OK' if verify_self_code() else 'ERR'}"
+        return f"EvoCore Organism v0.5 (Zero-API)\nCycles: {cfg['age_cycles']} | Researched: {cnt} | Taught: {t_cnt}\nSelf-Code AST: {'OK' if verify_self_code() else 'ERR'}"
 
     taught_hit = fuzzy_taught_recall(conn, low)
     if taught_hit:
@@ -269,9 +281,7 @@ def tg_sync(conn):
             txt = (msg.get("text") or "").strip()
             if cid == OWNER_ID and txt:
                 rep = answer(conn, txt)
-                s_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
-                data = urllib.parse.urlencode({"chat_id": OWNER_ID, "text": rep[:4000]}).encode("utf-8")
-                urllib.request.urlopen(urllib.request.Request(s_url, data=data), timeout=15).read()
+                tg_send(rep)
                 print(f"[TG] Answered: {txt}")
         conn.execute("INSERT OR REPLACE INTO tg_meta (k, v) VALUES ('offset', ?)", (str(max_id),))
         conn.commit()
@@ -281,7 +291,7 @@ def tg_sync(conn):
 if __name__ == "__main__":
     conn = db()
     if "--chat" in sys.argv:
-        print("=== EvoCore Organism v0.4 (Zero-API + Fuzzy Recall + Self-Plugins) ===")
+        print("=== EvoCore Organism v0.5 (Zero-API + Fuzzy Recall + Proactive TG) ===")
         while True:
             try:
                 u = input("You > ").strip()
@@ -295,12 +305,24 @@ if __name__ == "__main__":
         cfg = load_cfg()
         topic = random.choice(cfg["topics"])
         s, srcs = research_query(conn, topic, cfg)
-        if srcs:
-            p_file = self_write_plugin(topic, s, srcs)
+        p_file = self_write_plugin(topic, s, srcs) if srcs else None
+        if p_file:
             print(f"[SELF-CODE] Generated {p_file}")
         new_words = [w for w in re.findall(r"[A-Za-z]{6,}", s) if w.lower() not in [t.lower() for t in cfg["topics"]]]
-        if new_words:
-            cfg["topics"] = (cfg["topics"] + [random.choice(new_words).lower()])[-30:]
+        picked_next = random.choice(new_words).lower() if new_words else None
+        if picked_next:
+            cfg["topics"] = (cfg["topics"] + [picked_next])[-30:]
         self_tune(cfg, len(srcs))
         print(f"[AUTO RESEARCH] {topic} -> {len(srcs)} sources | Topics={len(cfg['topics'])}")
+
+        # Khud se Telegram par message bhejna (har 3rd cycle me)
+        if cfg["age_cycles"] % 3 == 1:
+            msg = (
+                f"Bhai, abhi maine khud internet par '{topic}' padha (Cycle #{cfg['age_cycles']}).\n\n"
+                f"{s[:900]}\n\n"
+                f"Plugin: {p_file or 'none'}\n"
+                f"Naya word mila: '{picked_next or 'none'}' — agle cycle me ispar research karun ya tu koi topic bhejega?"
+            )
+            if tg_send(msg):
+                print("[TG] Proactive message sent to owner!")
         tg_sync(conn)
