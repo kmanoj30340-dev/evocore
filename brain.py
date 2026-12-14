@@ -13,7 +13,7 @@ def call_chat(messages, temperature=0.4, max_tokens=512):
         "model": os.environ.get("EVOCORE_MODEL", "local-evocore"),
         "messages": messages,
         "temperature": temperature,
-        "max_tokens": max_tokens
+        "max_tokens": max(max_tokens, 2000)
     }).encode("utf-8")
     headers = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
     api_key = os.environ.get("EVOCORE_API_KEY", "").strip()
