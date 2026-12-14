@@ -6,21 +6,21 @@ DB_PATH = "evocore.db"
 
 def _init_tg_db():
     conn = sqlite3.connect(DB_PATH)
-    conn.execute("CREATE TABLE IF NOT EXISTS tg_state (key TEXT PRIMARY KEY, val TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS tg_kv (key TEXT PRIMARY KEY, val TEXT)")
     conn.commit()
     conn.close()
 
 def _get_state(key, default="0"):
     _init_tg_db()
     conn = sqlite3.connect(DB_PATH)
-    row = conn.execute("SELECT val FROM tg_state WHERE key=?", (key,)).fetchone()
+    row = conn.execute("SELECT val FROM tg_kv WHERE key=?", (key,)).fetchone()
     conn.close()
     return row[0] if row else default
 
 def _set_state(key, val):
     _init_tg_db()
     conn = sqlite3.connect(DB_PATH)
-    conn.execute("INSERT OR REPLACE INTO tg_state (key, val) VALUES (?, ?)", (key, str(val)))
+    conn.execute("INSERT OR REPLACE INTO tg_kv (key, val) VALUES (?, ?)", (key, str(val)))
     conn.commit()
     conn.close()
 
