@@ -2,7 +2,7 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 10,
+  "age_cycles": 11,
   "topics": [
     "artificial intelligence",
     "quantum computing",
@@ -14,6 +14,7 @@
     "through",
     "keyword",
     "computers",
-    "related"
+    "related",
+    "american"
   ]
 }
