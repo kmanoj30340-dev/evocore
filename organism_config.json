@@ -2,7 +2,7 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 30,
+  "age_cycles": 31,
   "topics": [
     "artificial intelligence",
     "quantum computing",
@@ -27,6 +27,7 @@
     "widely",
     "classical",
     "comedy",
-    "intended"
+    "intended",
+    "autonomously"
   ]
 }
