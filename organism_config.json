@@ -2,7 +2,7 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 34,
+  "age_cycles": 35,
   "topics": [
     "artificial intelligence",
     "quantum computing",
@@ -31,6 +31,7 @@
     "autonomously",
     "experiences",
     "including",
-    "methods"
+    "methods",
+    "specialized"
   ]
 }
