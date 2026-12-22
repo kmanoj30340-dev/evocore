@@ -1,0 +1,54 @@
+name: EvoCore APEX 24x7
+
+on:
+  push:
+    paths:
+      - 'evocore_apex.py'
+      - '.github/workflows/evocore_apex.yml'
+  schedule:
+    - cron: '0 */2 * * *'
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evocore-apex
+  cancel-in-progress: false
+
+jobs:
+  apex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run EvoCore APEX
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "30 15 * * *" ]; then
+            python3 evocore_apex.py --mode digest
+          else
+            python3 evocore_apex.py --mode evolve
+          fi
+
+      - name: Save APEX Brain
+        run: |
+          git config user.name "EvoCore APEX"
+          git config user.email "evocore-apex@users.noreply.github.com"
+          git add apex_brain/ apex_tools/
+          git diff --staged --quiet && exit 0
+          git commit -m "apex: autonomous evolution update"
+          for i in 1 2 3; do
+            git pull --rebase && git push && break
+            sleep 3
+          done
