@@ -1,9 +1,10 @@
 {
-  "cycle": 3,
+  "cycle": 4,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
-    "Quantum-inspired Motion Planning for Humanoid Robots"
+    "Quantum-inspired Motion Planning for Humanoid Robots",
+    "Beating optimized CUDA with ordinary Rust"
   ],
   "edges": [
     {
@@ -15,11 +16,17 @@
       "from": "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
       "to": "Quantum-inspired Motion Planning for Humanoid Robots",
       "cycle": 3
+    },
+    {
+      "from": "Quantum-inspired Motion Planning for Humanoid Robots",
+      "to": "Beating optimized CUDA with ordinary Rust",
+      "cycle": 4
     }
   ],
   "next_curiosities": [
     "OpenWrt 25.12.7 critical vulnerability mitigation",
     "Quantum-inspired algorithms for robot motion planning",
-    "Quantum tunneling effects in neural network activation"
+    "Quantum tunneling effects in neural network activation",
+    "Exploring Rust's async runtime for real\u2011time robotics control"
   ]
 }
