@@ -1,5 +1,5 @@
 {
-  "cycle": 8,
+  "cycle": 9,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -8,7 +8,8 @@
     "Ordered Action Transport for Generative Robot Policies",
     "Quantum-inspired Activation Functions for Neural Networks",
     "Quantum Tunneling Inspired Activation Function",
-    "Timestamp Leakage in Flow-Based Intrusion Detection Datasets"
+    "Timestamp Leakage in Flow-Based Intrusion Detection Datasets",
+    "Quantum Tunneling Inspired Activation Function Simulation"
   ],
   "edges": [
     {
@@ -45,6 +46,11 @@
       "from": "Ordered Action Transport for Generative Robot Policies",
       "to": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets",
       "cycle": 8
+    },
+    {
+      "from": "Quantum Tunneling Inspired Activation Function",
+      "to": "Quantum Tunneling Inspired Activation Function Simulation",
+      "cycle": 9
     }
   ],
   "next_curiosities": [
@@ -55,6 +61,7 @@
     "Quantum tunneling effects in neural network activation",
     "Quantum annealing for combinatorial optimization in robotics",
     "Integrating quantum tunneling activations in spiking neural networks",
-    "Differential privacy techniques for protecting timestamps in IDS datasets"
+    "Differential privacy techniques for protecting timestamps in IDS datasets",
+    "Integrating quantum tunneling activations in spiking neural networks"
   ]
 }
