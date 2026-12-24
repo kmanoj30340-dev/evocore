@@ -1,11 +1,12 @@
 {
-  "cycle": 5,
+  "cycle": 6,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
     "Quantum-inspired Motion Planning for Humanoid Robots",
     "Beating optimized CUDA with ordinary Rust",
-    "Ordered Action Transport for Generative Robot Policies"
+    "Ordered Action Transport for Generative Robot Policies",
+    "Quantum-inspired Activation Functions for Neural Networks"
   ],
   "edges": [
     {
@@ -27,6 +28,11 @@
       "from": "Quantum-inspired Motion Planning for Humanoid Robots",
       "to": "Ordered Action Transport for Generative Robot Policies",
       "cycle": 5
+    },
+    {
+      "from": "Quantum-inspired Motion Planning for Humanoid Robots",
+      "to": "Quantum-inspired Activation Functions for Neural Networks",
+      "cycle": 6
     }
   ],
   "next_curiosities": [
@@ -34,6 +40,7 @@
     "Quantum-inspired algorithms for robot motion planning",
     "Quantum tunneling effects in neural network activation",
     "Exploring Rust's async runtime for real\u2011time robotics control",
-    "Quantum tunneling effects in neural network activation"
+    "Quantum tunneling effects in neural network activation",
+    "Quantum annealing for combinatorial optimization in robotics"
   ]
 }
