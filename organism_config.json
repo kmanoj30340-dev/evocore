@@ -2,9 +2,8 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 44,
+  "age_cycles": 45,
   "topics": [
-    "physics",
     "specific",
     "solving",
     "through",
@@ -33,6 +32,7 @@
     "entities",
     "needed",
     "acquiring",
-    "disambiguation"
+    "disambiguation",
+    "sisters"
   ]
 }
