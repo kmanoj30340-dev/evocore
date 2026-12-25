@@ -1,5 +1,5 @@
 {
-  "cycle": 10,
+  "cycle": 11,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -10,7 +10,8 @@
     "Quantum Tunneling Inspired Activation Function",
     "Timestamp Leakage in Flow-Based Intrusion Detection Datasets",
     "Quantum Tunneling Inspired Activation Function Simulation",
-    "Regolith Desktop Environment for Linux"
+    "Regolith Desktop Environment for Linux",
+    "What Makes a Quantum Programming Language?"
   ],
   "edges": [
     {
@@ -52,6 +53,11 @@
       "from": "Quantum Tunneling Inspired Activation Function",
       "to": "Quantum Tunneling Inspired Activation Function Simulation",
       "cycle": 9
+    },
+    {
+      "from": "Quantum-inspired Activation Functions for Neural Networks",
+      "to": "What Makes a Quantum Programming Language?",
+      "cycle": 11
     }
   ],
   "next_curiosities": [
@@ -64,6 +70,7 @@
     "Integrating quantum tunneling activations in spiking neural networks",
     "Differential privacy techniques for protecting timestamps in IDS datasets",
     "Integrating quantum tunneling activations in spiking neural networks",
-    "Dynamic keybinding adaptation using reinforcement learning"
+    "Dynamic keybinding adaptation using reinforcement learning",
+    "Designing a domain-specific language for quantum machine learning"
   ]
 }
