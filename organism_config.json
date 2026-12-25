@@ -2,7 +2,7 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 47,
+  "age_cycles": 49,
   "topics": [
     "specific",
     "solving",
