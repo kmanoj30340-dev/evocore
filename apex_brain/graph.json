@@ -1,5 +1,5 @@
 {
-  "cycle": 12,
+  "cycle": 13,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -12,7 +12,8 @@
     "Quantum Tunneling Inspired Activation Function Simulation",
     "Regolith Desktop Environment for Linux",
     "What Makes a Quantum Programming Language?",
-    "Dynamic keybinding adaptation using reinforcement learning"
+    "Dynamic keybinding adaptation using reinforcement learning",
+    "Designing a DSL for Quantum Machine Learning"
   ],
   "edges": [
     {
@@ -64,6 +65,11 @@
       "from": "Ordered Action Transport for Generative Robot Policies",
       "to": "Dynamic keybinding adaptation using reinforcement learning",
       "cycle": 12
+    },
+    {
+      "from": "What Makes a Quantum Programming Language?",
+      "to": "Designing a DSL for Quantum Machine Learning",
+      "cycle": 13
     }
   ],
   "next_curiosities": [
@@ -78,6 +84,7 @@
     "Integrating quantum tunneling activations in spiking neural networks",
     "Dynamic keybinding adaptation using reinforcement learning",
     "Designing a domain-specific language for quantum machine learning",
-    "Integrating quantum tunneling activations in spiking neural networks for faster RL convergence"
+    "Integrating quantum tunneling activations in spiking neural networks for faster RL convergence",
+    "Auto-generating quantum circuit architectures via genetic algorithms"
   ]
 }
