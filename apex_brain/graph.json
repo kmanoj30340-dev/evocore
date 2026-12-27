@@ -1,5 +1,5 @@
 {
-  "cycle": 18,
+  "cycle": 19,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -18,7 +18,8 @@
     "HORNET High-Speed Onion Routing at Network Layer",
     "Motion World Models for Robot Control",
     "Training-Free Scene Editing for Interactive World Models",
-    "Bremsstrahlung emission from nuclear reactions in compact stars"
+    "Bremsstrahlung emission from nuclear reactions in compact stars",
+    "Training-Free Scene Editing Demo"
   ],
   "edges": [
     {
@@ -100,6 +101,11 @@
       "from": "Quantum-inspired Activation Functions for Neural Networks",
       "to": "Bremsstrahlung emission from nuclear reactions in compact stars",
       "cycle": 18
+    },
+    {
+      "from": "Training-Free Scene Editing for Interactive World Models",
+      "to": "Training-Free Scene Editing Demo",
+      "cycle": 19
     }
   ],
   "next_curiosities": [
@@ -120,6 +126,7 @@
     "Designing a low-latency onion routing protocol for quantum networks",
     "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion\u2011based World Model Learning for Robotics",
-    "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations"
+    "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
+    "Diffusion\u2011based World Model Learning for Robotics"
   ]
 }

@@ -1,34 +1,43 @@
+#!/usr/bin/env python3
 import sys
 
-def print_grid(grid, title):
-    print(f'--- {title} ---')
-    for row in grid:
-        print(' '.join(row))
-    print()
+def print_scene(scene):
+    for row in scene:
+        print(''.join(row))
 
-def edit_region(grid, top_left, bottom_right, new_symbol):
-    r1, c1 = top_left
-    r2, c2 = bottom_right
-    for r in range(r1, r2 + 1):
-        for c in range(c1, c2 + 1):
-            if 0 <= r < len(grid) and 0 <= c < len(grid[0]):
-                grid[r][c] = new_symbol
-    return grid
+def apply_mask(scene, mask, repl):
+    h = len(scene)
+    w = len(scene[0])
+    new = [list(row) for row in scene]
+    for i in range(h):
+        for j in range(w):
+            if mask[i][j] == '1':
+                new[i][j] = repl
+    return new
 
 def main():
-    # Initial scene: 5x5 grid with '.' as empty and 'T' as tree
+    # Simple predefined scene (10x5 grid)
     scene = [
-        ['.', '.', '.', '.', '.'],
-        ['.', 'T', 'T', '.', '.'],
-        ['.', 'T', 'T', '.', '.'],
-        ['.', '.', '.', '.', '.'],
-        ['.', '.', '.', '.', '.'],
+        list("##########"),
+        list("#..T...F.#"),
+        list("#..##....#"),
+        list("#........#"),
+        list("##########"),
     ]
-    print_grid(scene, 'Original Scene')
-
-    # Define edit: replace a 2x2 region with water 'W'
-    edited = edit_region([row[:] for row in scene], (1, 1), (2, 2), 'W')
-    print_grid(edited, 'Edited Scene (Training‑Free Edit)')
+    # Mask to replace a region (e.g., turn a tree into a house)
+    mask = [
+        list("0000000000"),
+        list("0011100000"),
+        list("0011100000"),
+        list("0000000000"),
+        list("0000000000"),
+    ]
+    repl = 'H'  # replacement character
+    print("Original scene:")
+    print_scene(scene)
+    edited = apply_mask(scene, mask, repl)
+    print("\nEdited scene (mask applied):")
+    print_scene(edited)
 
 if __name__ == "__main__":
     main()
