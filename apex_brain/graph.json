@@ -1,5 +1,5 @@
 {
-  "cycle": 16,
+  "cycle": 17,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -16,7 +16,8 @@
     "Designing a DSL for Quantum Machine Learning",
     "Learned Quantum Compiler for Coherent Error Compensation",
     "HORNET High-Speed Onion Routing at Network Layer",
-    "Motion World Models for Robot Control"
+    "Motion World Models for Robot Control",
+    "Training-Free Scene Editing for Interactive World Models"
   ],
   "edges": [
     {
@@ -88,6 +89,11 @@
       "from": "Ordered Action Transport for Generative Robot Policies",
       "to": "Motion World Models for Robot Control",
       "cycle": 16
+    },
+    {
+      "from": "Motion World Models for Robot Control",
+      "to": "Training-Free Scene Editing for Interactive World Models",
+      "cycle": 17
     }
   ],
   "next_curiosities": [
@@ -106,6 +112,7 @@
     "Auto-generating quantum circuit architectures via genetic algorithms",
     "Genetic Algorithms for Automated Quantum Circuit Architecture Search",
     "Designing a low-latency onion routing protocol for quantum networks",
+    "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion\u2011based World Model Learning for Robotics"
   ]
 }
