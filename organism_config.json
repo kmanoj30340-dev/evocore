@@ -2,9 +2,8 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 57,
+  "age_cycles": 58,
   "topics": [
-    "through",
     "keyword",
     "computers",
     "related",
@@ -33,6 +32,7 @@
     "disambiguation",
     "sisters",
     "gregory",
-    "specific"
+    "specific",
+    "system"
   ]
 }
