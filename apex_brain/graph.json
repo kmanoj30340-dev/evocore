@@ -1,5 +1,5 @@
 {
-  "cycle": 20,
+  "cycle": 21,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -112,10 +112,14 @@
       "from": "Motion World Models for Robot Control",
       "to": "Neural Nets in Super Mario via Code Injection",
       "cycle": 20
+    },
+    {
+      "from": "Motion World Models for Robot Control",
+      "to": "Motion World Models for Robot Control",
+      "cycle": 21
     }
   ],
   "next_curiosities": [
-    "OpenWrt 25.12.7 critical vulnerability mitigation",
     "Quantum-inspired algorithms for robot motion planning",
     "Quantum tunneling effects in neural network activation",
     "Exploring Rust's async runtime for real\u2011time robotics control",
@@ -134,6 +138,7 @@
     "Diffusion\u2011based World Model Learning for Robotics",
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
     "Diffusion\u2011based World Model Learning for Robotics",
-    "Diffusion-based World Models for Game Level Generation"
+    "Diffusion-based World Models for Game Level Generation",
+    "Diffusion\u2011based World Model Learning for Game Level Generation"
   ]
 }

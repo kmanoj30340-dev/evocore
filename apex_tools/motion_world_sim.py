@@ -1,49 +1,27 @@
-import math
-import random
-import sys
+#!/usr/bin/env python3
+import argparse
 
-# Simple 2D robot state
-class Robot:
-    def __init__(self, x=0.0, y=0.0, theta=0.0):
-        self.x = x
-        self.y = y
-        self.theta = theta  # radians
-
-    def step(self, v, w, dt=0.1):
-        """Update pose using unicycle model: v=linear vel, w=angular vel"""
-        self.x += v * math.cos(self.theta) * dt
-        self.y += v * math.sin(self.theta) * dt
-        self.theta = (self.theta + w * dt) % (2 * math.pi)
-
-    def __repr__(self):
-        return f"(x={self.x:.2f}, y={self.y:.2f}, θ={math.degrees(self.theta):.1f}°)"
-
-def random_action():
-    # Linear velocity between 0 and 1 m/s, angular velocity between -pi/4 and pi/4 rad/s
-    v = random.uniform(0.0, 1.0)
-    w = random.uniform(-math.pi/4, math.pi/4)
-    return v, w
-
-def simulate(steps=50):
-    robot = Robot()
-    traj = []
-    for i in range(steps):
-        v, w = random_action()
-        robot.step(v, w)
-        traj.append((i, robot.x, robot.y, robot.theta))
-    return traj
+def simulate(pos, vel, acc, dt, steps):
+    trajectory = []
+    for _ in range(steps):
+        # update velocity and position
+        vel = (vel[0] + acc[0]*dt, vel[1] + acc[1]*dt)
+        pos = (pos[0] + vel[0]*dt, pos[1] + vel[1]*dt)
+        trajectory.append(pos)
+    return trajectory
 
 def main():
-    steps = 30
-    if len(sys.argv) > 1:
-        try:
-            steps = int(sys.argv[1])
-        except ValueError:
-            pass
-    traj = simulate(steps)
-    print("Step\tX\tY\tTheta(deg)")
-    for step, x, y, th in traj:
-        print(f"{step}\t{x:.2f}\t{y:.2f}\t{math.degrees(th):.1f}")
+    parser = argparse.ArgumentParser(description="Simple 2D motion world simulator")
+    parser.add_argument("--pos", type=float, nargs=2, default=[0.0, 0.0], help="Initial x y position")
+    parser.add_argument("--vel", type=float, nargs=2, default=[0.0, 0.0], help="Initial x y velocity")
+    parser.add_argument("--acc", type=float, nargs=2, default=[0.0, 0.0], help="Constant x y acceleration")
+    parser.add_argument("--dt", type=float, default=0.1, help="Time step size")
+    parser.add_argument("--steps", type=int, default=10, help="Number of simulation steps")
+    args = parser.parse_args()
+
+    traj = simulate(tuple(args.pos), tuple(args.vel), tuple(args.acc), args.dt, args.steps)
+    for i, p in enumerate(traj, 1):
+        print(f"Step {i}: x={p[0]:.3f}, y={p[1]:.3f}")
 
 if __name__ == "__main__":
     main()
