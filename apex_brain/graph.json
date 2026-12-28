@@ -1,5 +1,5 @@
 {
-  "cycle": 19,
+  "cycle": 20,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -19,7 +19,8 @@
     "Motion World Models for Robot Control",
     "Training-Free Scene Editing for Interactive World Models",
     "Bremsstrahlung emission from nuclear reactions in compact stars",
-    "Training-Free Scene Editing Demo"
+    "Training-Free Scene Editing Demo",
+    "Neural Nets in Super Mario via Code Injection"
   ],
   "edges": [
     {
@@ -106,6 +107,11 @@
       "from": "Training-Free Scene Editing for Interactive World Models",
       "to": "Training-Free Scene Editing Demo",
       "cycle": 19
+    },
+    {
+      "from": "Motion World Models for Robot Control",
+      "to": "Neural Nets in Super Mario via Code Injection",
+      "cycle": 20
     }
   ],
   "next_curiosities": [
@@ -127,6 +133,7 @@
     "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion\u2011based World Model Learning for Robotics",
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
-    "Diffusion\u2011based World Model Learning for Robotics"
+    "Diffusion\u2011based World Model Learning for Robotics",
+    "Diffusion-based World Models for Game Level Generation"
   ]
 }
