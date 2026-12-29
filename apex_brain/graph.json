@@ -1,5 +1,5 @@
 {
-  "cycle": 22,
+  "cycle": 23,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -20,7 +20,8 @@
     "Training-Free Scene Editing for Interactive World Models",
     "Bremsstrahlung emission from nuclear reactions in compact stars",
     "Training-Free Scene Editing Demo",
-    "Neural Nets in Super Mario via Code Injection"
+    "Neural Nets in Super Mario via Code Injection",
+    "Deterministic vs Probabilistic Tool Calls in Agentic Systems"
   ],
   "edges": [
     {
@@ -122,10 +123,14 @@
       "from": "Learned Quantum Compiler for Coherent Error Compensation",
       "to": "Learned Quantum Compiler for Coherent Error Compensation",
       "cycle": 22
+    },
+    {
+      "from": "Dynamic keybinding adaptation using reinforcement learning",
+      "to": "Deterministic vs Probabilistic Tool Calls in Agentic Systems",
+      "cycle": 23
     }
   ],
   "next_curiosities": [
-    "Quantum tunneling effects in neural network activation",
     "Exploring Rust's async runtime for real\u2011time robotics control",
     "Quantum tunneling effects in neural network activation",
     "Quantum annealing for combinatorial optimization in robotics",
@@ -144,6 +149,7 @@
     "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion-based World Models for Game Level Generation",
     "Diffusion\u2011based World Model Learning for Game Level Generation",
-    "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations"
+    "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
+    "Enforcing Model-Risk Controls via Formal Verification in LLM Agents"
   ]
 }
