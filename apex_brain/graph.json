@@ -1,5 +1,5 @@
 {
-  "cycle": 21,
+  "cycle": 22,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -117,10 +117,14 @@
       "from": "Motion World Models for Robot Control",
       "to": "Motion World Models for Robot Control",
       "cycle": 21
+    },
+    {
+      "from": "Learned Quantum Compiler for Coherent Error Compensation",
+      "to": "Learned Quantum Compiler for Coherent Error Compensation",
+      "cycle": 22
     }
   ],
   "next_curiosities": [
-    "Quantum-inspired algorithms for robot motion planning",
     "Quantum tunneling effects in neural network activation",
     "Exploring Rust's async runtime for real\u2011time robotics control",
     "Quantum tunneling effects in neural network activation",
@@ -139,6 +143,7 @@
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
     "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion-based World Models for Game Level Generation",
-    "Diffusion\u2011based World Model Learning for Game Level Generation"
+    "Diffusion\u2011based World Model Learning for Game Level Generation",
+    "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations"
   ]
 }
