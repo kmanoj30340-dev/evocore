@@ -1,5 +1,5 @@
 {
-  "cycle": 24,
+  "cycle": 25,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -22,7 +22,8 @@
     "Training-Free Scene Editing Demo",
     "Neural Nets in Super Mario via Code Injection",
     "Deterministic vs Probabilistic Tool Calls in Agentic Systems",
-    "Reelvolve: Recursively Self-Evolving Code-Video Agents"
+    "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+    "Removing abstraction layers to boost software innovation"
   ],
   "edges": [
     {
@@ -134,10 +135,14 @@
       "from": "Dynamic keybinding adaptation using reinforcement learning",
       "to": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
       "cycle": 24
+    },
+    {
+      "from": "Deterministic vs Probabilistic Tool Calls in Agentic Systems",
+      "to": "Removing abstraction layers to boost software innovation",
+      "cycle": 25
     }
   ],
   "next_curiosities": [
-    "Quantum tunneling effects in neural network activation",
     "Quantum annealing for combinatorial optimization in robotics",
     "Integrating quantum tunneling activations in spiking neural networks",
     "Differential privacy techniques for protecting timestamps in IDS datasets",
@@ -156,6 +161,7 @@
     "Diffusion\u2011based World Model Learning for Game Level Generation",
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
     "Enforcing Model-Risk Controls via Formal Verification in LLM Agents",
-    "LexA: Scaling Language Model Adaptation Beyond GPU Memory"
+    "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
+    "Automated refactoring of layered codebases using LLMs"
   ]
 }
