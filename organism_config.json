@@ -2,9 +2,8 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 72,
+  "age_cycles": 73,
   "topics": [
-    "american",
     "learning",
     "uncrewed",
     "specificity",
@@ -33,6 +32,7 @@
     "system",
     "guided",
     "keyword",
-    "purpose"
+    "purpose",
+    "medium"
   ]
 }
