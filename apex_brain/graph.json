@@ -1,5 +1,5 @@
 {
-  "cycle": 27,
+  "cycle": 28,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -25,7 +25,8 @@
     "Reelvolve: Recursively Self-Evolving Code-Video Agents",
     "Removing abstraction layers to boost software innovation",
     "Universal Exact Unitary Synthesis with Programmable Multi-Qubit Gates",
-    "Quantum Simulation of Heavy Elements with X2C Hamiltonian"
+    "Quantum Simulation of Heavy Elements with X2C Hamiltonian",
+    "Non-Hermitian Skin Effect on Lattice Defects"
   ],
   "edges": [
     {
@@ -152,10 +153,14 @@
       "from": "Designing a DSL for Quantum Machine Learning",
       "to": "Quantum Simulation of Heavy Elements with X2C Hamiltonian",
       "cycle": 27
+    },
+    {
+      "from": "Learned Quantum Compiler for Coherent Error Compensation",
+      "to": "Non-Hermitian Skin Effect on Lattice Defects",
+      "cycle": 28
     }
   ],
   "next_curiosities": [
-    "Differential privacy techniques for protecting timestamps in IDS datasets",
     "Integrating quantum tunneling activations in spiking neural networks",
     "Dynamic keybinding adaptation using reinforcement learning",
     "Designing a domain-specific language for quantum machine learning",
@@ -174,6 +179,7 @@
     "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
     "Automated refactoring of layered codebases using LLMs",
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
+    "Integrating LLMs with quantum chemistry workflows for automated X2C Hamiltonian generation",
     "Integrating LLMs with quantum chemistry workflows for automated X2C Hamiltonian generation"
   ]
 }
