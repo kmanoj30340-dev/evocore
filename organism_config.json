@@ -2,9 +2,8 @@
   "max_pages": 4,
   "summary_sentences": 4,
   "min_sent_len": 45,
-  "age_cycles": 76,
+  "age_cycles": 77,
   "topics": [
-    "specificity",
     "series",
     "october",
     "accumulate",
@@ -33,6 +32,7 @@
     "purpose",
     "medium",
     "nonentities",
-    "intention"
+    "intention",
+    "theatre"
   ]
 }
