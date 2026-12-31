@@ -1,5 +1,5 @@
 {
-  "cycle": 29,
+  "cycle": 30,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -27,7 +27,8 @@
     "Universal Exact Unitary Synthesis with Programmable Multi-Qubit Gates",
     "Quantum Simulation of Heavy Elements with X2C Hamiltonian",
     "Non-Hermitian Skin Effect on Lattice Defects",
-    "Azimuthal Hanbury Brown\u2013Twiss (HBT) Effect"
+    "Azimuthal Hanbury Brown\u2013Twiss (HBT) Effect",
+    "AI-driven Vinyl Audio Reconstruction"
   ],
   "edges": [
     {
@@ -164,10 +165,14 @@
       "from": "Universal Exact Unitary Synthesis with Programmable Multi-Qubit Gates",
       "to": "Azimuthal Hanbury Brown\u2013Twiss (HBT) Effect",
       "cycle": 29
+    },
+    {
+      "from": "Training-Free Scene Editing for Interactive World Models",
+      "to": "AI-driven Vinyl Audio Reconstruction",
+      "cycle": 30
     }
   ],
   "next_curiosities": [
-    "Dynamic keybinding adaptation using reinforcement learning",
     "Designing a domain-specific language for quantum machine learning",
     "Integrating quantum tunneling activations in spiking neural networks for faster RL convergence",
     "Auto-generating quantum circuit architectures via genetic algorithms",
@@ -186,6 +191,7 @@
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
     "Integrating LLMs with quantum chemistry workflows for automated X2C Hamiltonian generation",
     "Integrating LLMs with quantum chemistry workflows for automated X2C Hamiltonian generation",
-    "Quantum\u2011enhanced Monte Carlo methods for plasma simulations"
+    "Quantum\u2011enhanced Monte Carlo methods for plasma simulations",
+    "LLMs ko video frames se real\u2011time music generate karne ke liye fine\u2011tune karna"
   ]
 }
