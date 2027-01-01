@@ -1,5 +1,5 @@
 {
-  "cycle": 33,
+  "cycle": 34,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -31,7 +31,8 @@
     "AI-driven Vinyl Audio Reconstruction",
     "Claude Shannon ka Scientific Aspects of Juggling (1993)",
     "Video-Only Dreaming for Self-Improving World-Action Models",
-    "Bremsstrahlung emission in compact stars"
+    "Bremsstrahlung emission in compact stars",
+    "Video-Only Dreaming Action Planner"
   ],
   "edges": [
     {
@@ -188,10 +189,14 @@
       "from": "Quantum\u2011enhanced Monte Carlo methods for plasma simulations",
       "to": "Bremsstrahlung emission in compact stars",
       "cycle": 33
+    },
+    {
+      "from": "Video-Only Dreaming for Self-Improving World-Action Models",
+      "to": "Video-Only Dreaming Action Planner",
+      "cycle": 34
     }
   ],
   "next_curiosities": [
-    "Genetic Algorithms for Automated Quantum Circuit Architecture Search",
     "Designing a low-latency onion routing protocol for quantum networks",
     "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion\u2011based World Model Learning for Robotics",
@@ -210,6 +215,7 @@
     "LLMs ko video frames se real\u2011time music generate karne ke liye fine\u2011tune karna",
     "Information Theory based Motion Planning for Humanoid Robots",
     "Integrating video-only dreaming with LLM\u2011driven planning",
-    "Warped inflationary brane scanning and its observational signatures"
+    "Warped inflationary brane scanning and its observational signatures",
+    "Integrating LLM-driven planning with video dreaming for robotics"
   ]
 }
