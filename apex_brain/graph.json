@@ -1,5 +1,5 @@
 {
-  "cycle": 30,
+  "cycle": 31,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -28,7 +28,8 @@
     "Quantum Simulation of Heavy Elements with X2C Hamiltonian",
     "Non-Hermitian Skin Effect on Lattice Defects",
     "Azimuthal Hanbury Brown\u2013Twiss (HBT) Effect",
-    "AI-driven Vinyl Audio Reconstruction"
+    "AI-driven Vinyl Audio Reconstruction",
+    "Claude Shannon ka Scientific Aspects of Juggling (1993)"
   ],
   "edges": [
     {
@@ -170,10 +171,14 @@
       "from": "Training-Free Scene Editing for Interactive World Models",
       "to": "AI-driven Vinyl Audio Reconstruction",
       "cycle": 30
+    },
+    {
+      "from": "Training-Free Scene Editing for Interactive World Models",
+      "to": "Claude Shannon ka Scientific Aspects of Juggling (1993)",
+      "cycle": 31
     }
   ],
   "next_curiosities": [
-    "Designing a domain-specific language for quantum machine learning",
     "Integrating quantum tunneling activations in spiking neural networks for faster RL convergence",
     "Auto-generating quantum circuit architectures via genetic algorithms",
     "Genetic Algorithms for Automated Quantum Circuit Architecture Search",
@@ -192,6 +197,7 @@
     "Integrating LLMs with quantum chemistry workflows for automated X2C Hamiltonian generation",
     "Integrating LLMs with quantum chemistry workflows for automated X2C Hamiltonian generation",
     "Quantum\u2011enhanced Monte Carlo methods for plasma simulations",
-    "LLMs ko video frames se real\u2011time music generate karne ke liye fine\u2011tune karna"
+    "LLMs ko video frames se real\u2011time music generate karne ke liye fine\u2011tune karna",
+    "Information Theory based Motion Planning for Humanoid Robots"
   ]
 }
