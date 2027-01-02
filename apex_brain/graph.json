@@ -1,5 +1,5 @@
 {
-  "cycle": 36,
+  "cycle": 37,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -34,7 +34,8 @@
     "Bremsstrahlung emission in compact stars",
     "Video-Only Dreaming Action Planner",
     "Video-Only Dreaming for Self\u2011Improving World\u2011Action Models",
-    "Bremsstrahlung Emission in Compact Stars"
+    "Bremsstrahlung Emission in Compact Stars",
+    "Minimal Context Influence on LLM Behavior"
   ],
   "edges": [
     {
@@ -206,10 +207,14 @@
       "from": "Bremsstrahlung emission in compact stars",
       "to": "Bremsstrahlung Emission in Compact Stars",
       "cycle": 36
+    },
+    {
+      "from": "Video-Only Dreaming for Self-Improving World-Action Models",
+      "to": "Minimal Context Influence on LLM Behavior",
+      "cycle": 37
     }
   ],
   "next_curiosities": [
-    "Diffusion\u2011based World Model Learning for Robotics",
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
     "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion-based World Models for Game Level Generation",
@@ -228,6 +233,7 @@
     "Warped inflationary brane scanning and its observational signatures",
     "Integrating LLM-driven planning with video dreaming for robotics",
     "Cross\u2011solver multibody modelling with LLM agents",
-    "Observational signatures of warped inflationary brane models"
+    "Observational signatures of warped inflationary brane models",
+    "Integrating minimal-context LLMs with robotic planning pipelines"
   ]
 }
