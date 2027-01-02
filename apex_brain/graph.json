@@ -1,5 +1,5 @@
 {
-  "cycle": 34,
+  "cycle": 35,
   "nodes": [
     "Agentic Self-Improving Motion Synthesis for Humanoid Robots",
     "Power-Law Tail of Quantum Tunneling Decay",
@@ -32,7 +32,8 @@
     "Claude Shannon ka Scientific Aspects of Juggling (1993)",
     "Video-Only Dreaming for Self-Improving World-Action Models",
     "Bremsstrahlung emission in compact stars",
-    "Video-Only Dreaming Action Planner"
+    "Video-Only Dreaming Action Planner",
+    "Video-Only Dreaming for Self\u2011Improving World\u2011Action Models"
   ],
   "edges": [
     {
@@ -194,10 +195,14 @@
       "from": "Video-Only Dreaming for Self-Improving World-Action Models",
       "to": "Video-Only Dreaming Action Planner",
       "cycle": 34
+    },
+    {
+      "from": "Video-Only Dreaming Action Planner",
+      "to": "Video-Only Dreaming for Self\u2011Improving World\u2011Action Models",
+      "cycle": 35
     }
   ],
   "next_curiosities": [
-    "Designing a low-latency onion routing protocol for quantum networks",
     "Diffusion\u2011based World Model Learning for Robotics",
     "Diffusion\u2011based World Model Learning for Robotics",
     "Quantum\u2011enhanced Monte Carlo methods for astrophysical plasma simulations",
@@ -216,6 +221,7 @@
     "Information Theory based Motion Planning for Humanoid Robots",
     "Integrating video-only dreaming with LLM\u2011driven planning",
     "Warped inflationary brane scanning and its observational signatures",
-    "Integrating LLM-driven planning with video dreaming for robotics"
+    "Integrating LLM-driven planning with video dreaming for robotics",
+    "Cross\u2011solver multibody modelling with LLM agents"
   ]
 }

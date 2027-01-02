@@ -1,42 +1,33 @@
-import sys
+import random
 
-def render_grid(pos, goal, size=5):
-    rows = []
-    for r in range(size):
-        row = []
-        for c in range(size):
-            if (r, c) == pos:
-                row.append('A')  # Agent
-            elif (r, c) == goal:
-                row.append('G')  # Goal
-            else:
-                row.append('.')
-        rows.append(''.join(row))
-    return '\n'.join(rows)
+def generate_frame(width=10, height=5):
+    return [''.join(random.choice(' .#') for _ in range(width)) for _ in range(height)]
 
-def next_step(pos, goal):
-    pr, pc = pos
-    gr, gc = goal
-    # Move one step in Manhattan direction towards goal
-    if pr < gr:
-        pr += 1
-    elif pr > gr:
-        pr -= 1
-    elif pc < gc:
-        pc += 1
-    elif pc > gc:
-        pc -= 1
-    return (pr, pc)
+def dream_next(frames):
+    # toy rule: if two previous frames have same pixel -> '.' else '#'
+    if len(frames) < 2:
+        return generate_frame()
+    prev, cur = frames[-2], frames[-1]
+    new = []
+    for y in range(len(cur)):
+        line = ''
+        for x in range(len(cur[0])):
+            line += '.' if prev[y][x] == cur[y][x] else '#'
+        new.append(line)
+    return new
 
 def main():
-    size = 5
-    start = (0, 0)
-    goal = (size - 1, size - 1)
-    print('Initial Frame:')
-    print(render_grid(start, goal, size))
-    dreamed = next_step(start, goal)
-    print('\nDreamed Next Frame:')
-    print(render_grid(dreamed, goal, size))
+    frames = []
+    for i in range(5):
+        if i < 2:
+            frame = generate_frame()
+        else:
+            frame = dream_next(frames)
+        frames.append(frame)
+        print(f'Frame {i+1}:')
+        for line in frame:
+            print(line)
+        print()
 
 if __name__ == '__main__':
     main()
